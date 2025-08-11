@@ -1,0 +1,68 @@
+# Local development values - no Istio required
+namespace:
+  name: weatherstation
+
+# Disable Istio-specific resources by using NodePort services
+frontend:
+  image: sebastart/frontend
+  imageVersion: "latest"
+  replicas: 1
+  port: 80
+  targetPort: 8080
+  version: "v1"
+  # No host needed for local
+
+weather:
+  image: sebastart/temperature-dashboard
+  imageVersion: "latest"
+  replicas: 1
+  port: 80
+  targetPort: 3000
+  version: "v1"
+
+things:
+  image: sebastart/thingsapi
+  imageVersion: "latest"
+  replicas: 1
+  port: 80
+  targetPort: 8080
+  version: "v1"
+
+backend:
+  image: sebastart/backendapi
+  imageVersion: "latest"
+  replicas: 1
+  port: 80
+  targetPort: 8080
+  version: "v1"
+  secrets:
+    # Will be set via --set or environment variable
+    OPEN_WEATHER_MAP_API_KEY: ""
+  weatherCache:
+    refreshIntervalMinutes: 5  # Faster refresh for local dev
+
+postgres:
+  database: weatherstation
+  username: weatherstation
+  password: "local-dev-password"  # Safe for local use
+  port: 5432
+  storage: 1Gi
+
+influxdb:
+  host: http://influxdb
+  version: "v1"
+  image: influxdb:2.7.1
+  port: 8086
+  pvc:
+    size: 2Gi  # Smaller for local
+  secrets:
+    INFLUXDB_INIT_MODE: setup
+    INFLUXDB_INIT_USERNAME: admin
+    INFLUXDB_INIT_PASSWORD: adminadmin
+    INFLUXDB_INIT_ORG: organization
+    INFLUXDB_INIT_BUCKET: bucket
+    INFLUXDB_INIT_ADMIN_TOKEN: my-secret-dev-token
+
+# Local service configuration (NodePort instead of LoadBalancer)
+service:
+  type: NodePort

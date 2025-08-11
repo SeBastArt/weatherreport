@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] - Weather Station</title>
+    <base href="~/"/>
+    <link rel="stylesheet" href="~/css/tailwind.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+    <!-- Lucide Icons - Local -->
+    <script src="~/js/lucide.js" asp-append-version="true"></script>
+</head>
+<body class="min-h-screen bg-slate-50">
+@RenderBody()
+
+<div id="blazor-error-ui" class="hidden fixed bottom-0 right-0 w-full bg-red-500 text-white p-4">
+    <environment include="Staging,Production">
+        An error has occurred. This application may no longer respond until reloaded.
+    </environment>
+    <environment include="Development">
+        An unhandled exception has occurred. See browser dev tools for details.
+    </environment>
+    <a href="" class="reload underline">Reload</a>
+    <a class="dismiss ml-4 cursor-pointer">🗙</a>
+</div>
+
+<script src="_framework/blazor.server.js"></script>
+<script src="~/js/charts.js"></script>
+<script src="~/js/recharts-style.js"></script>
+
+<!-- Initialize Lucide icons -->
+<script>
+    let dotNetHelper = null;
+
+    window.addEventListener('DOMContentLoaded', function () {
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+    });
+
+    // Re-initialize icons after Blazor updates
+    window.blazorInitializeIcons = function () {
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+    };
+
+    // Setup escape key listener
+    window.setupEscapeKeyListener = function (dotNetRef) {
+        dotNetHelper = dotNetRef;
+
+        // Remove existing listener to avoid duplicates
+        document.removeEventListener('keydown', handleEscapeKey);
+        // Add new listener
+        document.addEventListener('keydown', handleEscapeKey);
+    };
+
+    function handleEscapeKey(event) {
+        if (event.key === 'Escape' && dotNetHelper) {
+            dotNetHelper.invokeMethodAsync('OnEscapeKeyPressed');
+        }
+    }
+
+    // Call after each Blazor update
+    window.addEventListener('enhancedload', () => window.blazorInitializeIcons());
+</script>
+
+@await RenderSectionAsync("Scripts", false)
+</body>
+</html>

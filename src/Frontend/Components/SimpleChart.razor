@@ -1,0 +1,50 @@
+@using Frontend.Models
+@inject IJSRuntime JSRuntime
+
+<div class="w-full h-48" id="@chartId"></div>
+
+@code {
+    [Parameter] public List<RoomDataPoint> Data { get; set; } = new();
+    [Parameter] public string ChartColor { get; set; } = "#3b82f6";
+    [Parameter] public string ChartId { get; set; } = Guid.NewGuid().ToString();
+
+    private string chartId = Guid.NewGuid().ToString();
+
+    protected override void OnInitialized()
+    {
+        chartId = ChartId;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && Data.Any())
+        {
+            await DrawChart();
+        }
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Data.Any())
+        {
+            await DrawChart();
+        }
+    }
+
+    private async Task DrawChart()
+    {
+        // Convert to the format expected by the Recharts-style chart
+        var chartData = Data.Select(d => new { hour = d.Hour, temp = d.Temperature }).ToArray();
+
+        await JSRuntime.InvokeVoidAsync("drawRechartsStyleChart", chartId, chartData, ChartColor);
+    }
+
+    public async Task UpdateChart()
+    {
+        if (Data.Any())
+        {
+            await DrawChart();
+        }
+    }
+
+}

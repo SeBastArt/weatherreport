@@ -1,0 +1,15 @@
+{
+  "name": "weatherstation-frontend",
+  "version": "1.0.0",
+  "description": "Weather Station Frontend with Tailwind CSS",
+  "scripts": {
+    "build-css": "tailwindcss -i ./Styles/input.css -o ./wwwroot/css/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.7",
+    "tailwindcss": "^3.4.0"
+  },
+  "dependencies": {
+    "lucide": "^0.536.0"
+  }
+}

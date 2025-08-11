@@ -1,0 +1,45 @@
+# Build outputs
+bin/
+obj/
+Debug/
+Release/
+__vm/
+*.user
+*.filters
+*.htm
+
+# Visual Studio / IDE
+.vs/
+.idea/
+.vscode/
+
+# .NET
+*.cache
+
+# Node modules
+node_modules/
+npm-debug.log*
+.npm/
+
+# Generated wwwroot content (keep static assets, ignore generated)
+**/wwwroot/lib/
+**/wwwroot/css/*.min.css
+**/wwwroot/js/*.min.js
+**/wwwroot/css/tailwind.css
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
